@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete WebSocket Architecture</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+        }
+
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .layer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .component {
+            background: white;
+            border: 3px solid;
+            border-radius: 15px;
+            padding: 20px 30px;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .component:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .component-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        .component-subtitle {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .clients { 
+            border-color: #e74c3c; 
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+        }
+
+        .gateway { 
+            border-color: #f39c12; 
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe6b3 100%);
+        }
+
+        .rabbitmq { 
+            border-color: #ff6600; 
+            background: linear-gradient(135deg, #fff0e6 0%, #ffd9b3 100%);
+        }
+
+        .kafka { 
+            border-color: #9b59b6; 
+            background: linear-gradient(135deg, #f8f4fd 0%, #e8d5f5 100%);
+        }
+
+        .backend { 
+            border-color: #27ae60; 
+            background: linear-gradient(135deg, #f1f8e9 0%, #c8e6c9 100%);
+        }
+
+        .arrow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .arrow {
+            font-size: 2.5em;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .arrow-label {
+            font-size: 0.9em;
+            color: #555;
+            font-weight: 600;
+            background: #e8f4f8;
+            padding: 5px 15px;
+            border-radius: 20px;
+            white-align: nowrap;
+        }
+
+        .side-arrow {
+            position: absolute;
+            right: -100px;
+            font-size: 2em;
+            color: #e67e22;
+        }
+
+        .flow-section {
+            margin-top: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        .flow-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .flow-item {
+            padding: 12px 0;
+            color: #34495e;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .ws-layer {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .layer-title {
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ Complete WebSocket Gateway Architecture</h1>
+        
+        <div class="architecture">
+            <!-- Clients -->
+            <div class="layer">
+                <div class="component clients">
+                    <div class="component-title">📱 Mobile Clients</div>
+                    <div class="component-subtitle">Android & iOS Apps</div>
+                </div>
+            </div>
+
+            <div class="arrow-container">
+                <div class="arrow">↓</div>
+                <div class="arrow-label">WebSocket Connection</div>
+            </div>
+
+            <!-- WebSocket Layer -->
+            <div class="ws-layer">
+                <div class="layer-title">🔌 WebSocket/STOMP Layer</div>
+                
+                <div class="layer">
+                    <div class="component gateway">
+                        <div class="component-title">🚪 WS Gateway</div>
+                        <div class="component-subtitle">Spring Boot<br/>(Thin Proxy Layer)</div>
+                    </div>
+                    
+                    <div style="font-size: 2em; color: #e67e22;">↔</div>
+                    
+                    <div class="component rabbitmq">
+                        <div class="component-title">🐰 RabbitMQ</div>
+                        <div class="component-subtitle">STOMP Broker<br/>(Subscriptions & Routing)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow-container">
+                <div class="arrow">↓</div>
+                <div class="arrow-label">Kafka Messages</div>
+            </div>
+
+            <!-- Kafka -->
+            <div class="layer">
+                <div class="component kafka">
+                    <div class="component-title">📨 Kafka</div>
+                    <div class="component-subtitle">Event Streaming<br/>Commands ↔ Events</div>
+                </div>
+            </div>
+
+            <div class="arrow-container">
+                <div class="arrow">↓</div>
+                <div class="arrow-label">Service Communication</div>
+            </div>
+
+            <!-- Backend Services -->
+            <div class="layer">
+                <div class="component backend">
+                    <div class="component-title">⚙️ Backend Services</div>
+                    <div class="component-subtitle">Bidding, Trip Finder,<br/>User Service, etc.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flow Explanation -->
+        <div class="flow-section">
+            <div class="flow-title">📊 Complete Message Flow</div>
+            
+            <div class="flow-item">
+                <strong>1. Client → Backend:</strong><br/>
+                Client sends message via <span class="highlight">WebSocket</span> 
+                → Gateway receives via <span class="highlight">STOMP</span> (RabbitMQ manages connection) 
+                → Gateway publishes to <span class="highlight">Kafka</span> 
+                → Backend services consume from Kafka
+            </div>
+            
+            <div class="flow-item">
+                <strong>2. Backend → Client:</strong><br/>
+                Backend processes & publishes event to <span class="highlight">Kafka</span> 
+                → Gateway consumes from Kafka 
+                → Gateway sends to <span class="highlight">RabbitMQ</span> 
+                → RabbitMQ routes to user's subscription 
+                → Client receives via <span class="highlight">WebSocket</span>
+            </div>
+        </div>
+
+        <div class="flow-section">
+            <div class="flow-title">🔑 Key Concepts</div>
+            
+            <div class="flow-item">
+                <strong>WebSocket Layer (Gateway ↔ RabbitMQ):</strong><br/>
+                • Gateway is a <span class="highlight">thin proxy</span> - doesn't store subscriptions<br/>
+                • RabbitMQ is the <span class="highlight">actual STOMP broker</span> - manages /topic, /queue, /user<br/>
+                • Multiple gateway instances can share same RabbitMQ<br/>
+                • User subscriptions survive gateway restarts
+            </div>
+            
+            <div class="flow-item">
+                <strong>Business Layer (Gateway ↔ Kafka ↔ Backends):</strong><br/>
+                • Kafka handles <span class="highlight">durable event streaming</span><br/>
+                • Gateway publishes commands (e.g., bid actions)<br/>
+                • Backends publish events (e.g., bid updates, session events)<br/>
+                • Decouples gateway from business logic
+            </div>
+        </div>
+    </div>
+</body>
+</html>
